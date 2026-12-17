@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Home-Service Quote Calculator</title><style>
+body{font-family:system-ui;background:#111827;color:#fff;margin:0;padding:20px}main{max-width:560px;margin:auto}
+.card{background:#1f2937;border-radius:18px;padding:22px}label{display:block;margin:14px 0 5px;font-weight:700}
+input,select{width:100%;box-sizing:border-box;padding:13px;font-size:18px;border-radius:10px;border:0}
+button,a.cta{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:18px;padding:15px;border:0;border-radius:12px;background:#f59e0b;color:#111;font-size:18px;font-weight:800;text-decoration:none}
+#out{font-size:20px;line-height:1.6;margin-top:18px}.small{color:#d1d5db}.check{display:flex;gap:10px;align-items:center}.check input{width:auto}
+</style></head><body><main><div class="card">
+<h1>🧾 Quote Calculator</h1><p class="small">Free. No sign-up. Fast home-service price range.</p>
+<label>Service</label><select id="service">
+<option value="house">House cleaning</option><option value="deep">Deep cleaning</option>
+<option value="move">Move in/out cleaning</option><option value="window">Window cleaning</option>
+<option value="pressure">Pressure washing</option><option value="janitorial">Storefront / janitorial</option></select>
+<label>Square feet</label><input id="sqft" type="number" value="1500" min="0">
+<label>Rooms (if no sq ft)</label><input id="rooms" type="number" value="0" min="0">
+<label>Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="extreme">Extreme</option></select>
+<label>Travel miles (one way)</label><input id="miles" type="number" value="10" min="0">
+<label>Frequency</label><select id="frequency"><option value="once">One time</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option></select>
+<label class="check"><input id="tax" type="checkbox"> Add 8.75% tax</label>
+<button onclick="run()">Calculate</button><div id="out"></div>
+<p class="small">Estimate only. Final price after photos / walk-through, condition, access, and local costs.</p>
+<a class="cta" href="https://addypowerwash.gumroad.com/l/home-service-quote-kit">Get full Home Service Quote Kit — 19 dollars</a>
+<p class="small">Kit saves quotes, deposits, tax, profit + who owes money.</p>
+</div></main><script src="calc.js"></script><script>
+const money=n=>'$'+n.toFixed(2);
+function run(){try{const r=quote({service:service.value,sqft:+sqft.value,rooms:+rooms.value,difficulty:difficulty.value,travelMiles:+miles.value,frequency:frequency.value,tax:tax.checked});
+out.innerHTML=`Price range: <b>${money(r.totalLow)} – ${money(r.totalHigh)}</b><br>Midpoint: <b>${money(r.midpoint)}</b><br>50% deposit: <b>${money(r.deposit)}</b><br>Balance: <b>${money(r.balance)}</b>`;}
+catch(e){out.textContent=e.message}} run();
+</script></body></html>
