@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Egg Profit Calculator</title><style>
+body{font-family:system-ui;background:#111827;color:#fff;margin:0;padding:20px}main{max-width:520px;margin:auto}
+.card{background:#1f2937;border-radius:18px;padding:22px}label{display:block;margin:14px 0 5px;font-weight:700}
+input{width:100%;box-sizing:border-box;padding:13px;font-size:18px;border-radius:10px;border:0}
+button,a.cta{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:18px;padding:15px;border:0;border-radius:12px;background:#f59e0b;color:#111;font-size:18px;font-weight:800;text-decoration:none}
+#out{font-size:20px;line-height:1.6;margin-top:18px}.small{color:#d1d5db}
+</style></head><body><main><div class="card">
+<h1>🥚 Egg Profit Calculator</h1><p class="small">Free. No sign-up. See if your hens pay.</p>
+<label>Eggs collected</label><input id="eggs" type="number" value="72" min="1">
+<label>Feed cost ($)</label><input id="feed" type="number" value="12" step="0.01" min="0">
+<label>Other costs ($)</label><input id="other" type="number" value="2.24" step="0.01" min="0">
+<label>Price per dozen ($)</label><input id="price" type="number" value="6" step="0.01" min="0">
+<button onclick="run()">Calculate</button><div id="out"></div>
+<a class="cta" href="https://addypowerwash.gumroad.com/l/imqlei">Get full Egg + Feed Tracker — 14.99 dollars</a>
+<p class="small">Full tracker saves every week, feed, sales + profit.</p>
+</div></main><script src="calc.js"></script><script>
+const money=n=>'$'+n.toFixed(2);
+function run(){try{const r=eggProfit({eggs:+eggs.value,feedCost:+feed.value,otherCost:+other.value,pricePerDozen:+price.value});
+out.innerHTML=`Dozen: <b>${r.dozen.toFixed(2)}</b><br>Money in: <b>${money(r.revenue)}</b><br>Costs: <b>${money(r.cost)}</b><br>Profit: <b>${money(r.profit)}</b><br>Break-even: <b>${money(r.breakEvenPerDozen)}/dozen</b>`;}
+catch(e){out.textContent=e.message}} run();
+</script></body></html>
